@@ -1,5 +1,4 @@
 <img src="_images/logo.png" width="10%" height="10%">
-<br><br>
 
 # Welcome to Support Planning!
 
