@@ -6,15 +6,6 @@ This uses the new Beta Projects feature, meaning it is tied to the organisation 
 
 In addition to this, we use consistent automated build processes across the various repositories to ensure that uploaded software compiles successfully using PlatformIO.
 
-# Proposed Workflows
-
-Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)
-
-```mermaid
-graph LR
-  A[GitHub Issue] --> B(Go)
-```
-
 # Workflows
 
 GitHub workflows are available to automate associating issues and pull requests with the project based on various criteria, and these workflows need to be added to each repository in the organisation.
@@ -39,7 +30,7 @@ The label added as part of that particular step of the job should reflect the st
 * Hardware
 * EX-Turntable
 
-Refer to [[GitHub Labels|Processes/GitHubLabels]] for the defined list of labels.
+Refer to [[GitHub Labels | GitHubLabels]] for the defined list of labels.
 
 Note that while environment variables are the logical place for labels, private repositories on the free tier do not have this option, hence the use of a secret instead.
 
@@ -56,7 +47,7 @@ Note that while environment variables are the logical place for labels, private 
 
 `new-items.yml` is the workflow file that takes any issue or pull request created in the local repository, and associates it with the Project, with the appropriate labels to populate the appropriate views on the project board.
 
-**Be sure to set the repository secret** relevant to the repository that the workflow is associated with when copying the workflows as per the above process, according to [[GitHub Labels]].
+**Be sure to set the repository secret** relevant to the repository that the workflow is associated with when copying the workflows as per the above process, according to [[GitHub Labels | GitHub_Labels]].
 
 # GitHub Project
 
