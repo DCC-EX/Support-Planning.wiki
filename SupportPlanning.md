@@ -1,5 +1,3 @@
-<img src="_images/logo.png" width="10%" height="10%">
-
 # Welcome to Support Planning!
 
 This repository is to capture all relevant documentation, processes, and workflows related to the DCC-EX project.
