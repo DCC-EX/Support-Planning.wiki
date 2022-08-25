@@ -8,7 +8,12 @@ In addition to this, we use consistent automated build processes across the vari
 
 # Proposed Workflows
 
+Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)
 
+```mermaid
+graph LR
+  A[GitHub Issue] --> B(Go)
+```
 
 # Workflows
 
