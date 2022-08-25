@@ -1,2 +1,1 @@
-<img src="_images/logo.png" width="5%" height="5%">
-DCC-EX team ways of working.
+<img src="_images/logo.png" width="5%" height="5%"> team ways of working.

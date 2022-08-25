@@ -6,6 +6,10 @@ This uses the new Beta Projects feature, meaning it is tied to the organisation 
 
 In addition to this, we use consistent automated build processes across the various repositories to ensure that uploaded software compiles successfully using PlatformIO.
 
+# Proposed Workflows
+
+
+
 # Workflows
 
 GitHub workflows are available to automate associating issues and pull requests with the project based on various criteria, and these workflows need to be added to each repository in the organisation.
