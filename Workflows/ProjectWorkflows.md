@@ -30,7 +30,7 @@ The label added as part of that particular step of the job should reflect the st
 * Hardware
 * EX-Turntable
 
-Refer to [[GitHub Labels]] for the defined list of labels.
+Refer to [[GitHub Labels|Processes/GitHubLabels]] for the defined list of labels.
 
 Note that while environment variables are the logical place for labels, private repositories on the free tier do not have this option, hence the use of a secret instead.
 
