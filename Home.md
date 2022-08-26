@@ -20,20 +20,34 @@ This includes:
 
 Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)
 
-```mermaid
-graph LR
-  A[GitHub Issue] --> B(Go)
-```
-
 Refer to [[GitHub Labels|GitHub_Labels]]
 
 ## Creating GitHub Issues
 
-Brainstorm (Trello, Discord, etc.) -> create issue (templates) -> issue to project workflow
+```mermaid
+graph LR
+  A(["Brainstorming (Trello, Discord)"]) --> B[/'Feature Request' issue template completed/] --> C[['Enhancement' label added]] --> D([Triggers issue to project workflow])
+  E(["Bug discovered"]) --> F[/'Bug Report' issue template completed/] --> G[['Bug' label added]] --> D
+  H(["Documentation update required"]) --> I[/'Documentation Update' issue template completed/] --> JG[['Documentation' label added]] --> D
+  K(["Help and support required"]) --> L[/'Support Request' issue template completed/] --> M[['Support Request' label added]] --> D
+  N(["General task identified"]) --> O[/'To Do' issue template completed/] --> P[['To Do' label added]] --> D
+```
 
-Bug report -> create issue (templates) -> issue to project workflow
+## Creating Pull Requests
+
+```mermaid
+graph LR
+
+```
 
 ## Issue to Project Workflow
+
+```mermaid
+graph LR
+  A([Issue to project workflow triggered]) --> D([Issue added to DCC-EX project])
+```
+
+
 
 issue created -> auto add labels -> feature request -> backlog
                                  -> bug -> to do
