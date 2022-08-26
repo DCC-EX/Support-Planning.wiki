@@ -11,8 +11,6 @@ This includes:
 - Support processes
 - GitHub Project configuration
 - GitHub Workflows required for each repository
-- Standard GitHub labels
-- Integrations
 - Required labels/metadata for issues and pull requests
 - Consistent issue templates across the organisation
 
@@ -20,7 +18,15 @@ This includes:
 
 Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)
 
-Refer to [[GitHub Labels|GitHub_Labels]]
+Flowchart legend:
+
+```mermaid
+graph LR
+  A([Start/end])
+  B[/User input/]
+  C[Task]
+  D[[Automated process]]
+```
 
 ## Creating GitHub Issues
 
