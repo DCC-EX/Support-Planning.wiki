@@ -21,11 +21,13 @@ Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#
 Flowchart legend:
 
 ```mermaid
-graph LR
+graph TD
   A([Start/end])
   B[/User input/]
   C[Task]
   D[[Automated process]]
+  E{Decision}
+  F[(Stored data)]
 ```
 
 ## Creating GitHub Issues
@@ -39,36 +41,27 @@ graph LR
   N(["General task identified"]) --> O[/'To Do' issue template completed/] --> P[['To Do' label added]] --> D
 ```
 
-## Creating Pull Requests
+## Issue or PR to Project Workflow
 
 ```mermaid
 graph LR
-
+  A([Issue to project workflow triggered]) --> B[[Add repo label]] --> C[[Add issue/PR to project backlog]] --> D{Is it a bug report or support request?}
+  E[(REPO_LABEL repo secret)] --> B
+  D -->|Yes| F[[Move to 'To Do']] --> G([End])
+  D -->|No| H{Is it a PR or an issue needing review?} -->|Yes| I[[Move to 'Needs Review']] --> J([End])
+  H -->|No| J
 ```
-
-## Issue to Project Workflow
-
-```mermaid
-graph LR
-  A([Issue to project workflow triggered]) --> D([Issue added to DCC-EX project])
-```
-
-
-
-issue created -> auto add labels -> feature request -> backlog
-                                 -> bug -> to do
-                                 -> support request -> to do
 
 # Kanban Views
 
-Project Overview
-EX-CommandStation
-EX-DCCInspector
-EX-Installer
-EX-RAIL
-EX-Turntable
-EX-WebThrottle
-Documenters
-My Items
-Testers
-Support
+* Project Overview
+* EX-CommandStation
+* EX-DCCInspector
+* EX-Installer
+* EX-RAIL
+* EX-Turntable
+* EX-WebThrottle
+* Documenters
+* My Items
+* Testers
+* Support
