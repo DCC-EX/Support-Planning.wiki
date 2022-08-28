@@ -1,4 +1,4 @@
-# Welcome to Support Planning!
+# Support-Planning Quick Reference
 
 This repository is to capture all relevant documentation, processes, and workflows related to the DCC-EX project.
 
@@ -6,17 +6,17 @@ The goal of this repository is to enable consistent processes and workflows to t
 
 Automation and integrations are the preferred options where possible, with human interaction limited to adding/updating labels and information where required to allow the team to focus on creating value and "ooh shiny".
 
-This includes:
-- Development processes (including our website)
-- Support processes
-- GitHub Project configuration
-- GitHub Workflows required for each repository
-- Required labels/metadata for issues and pull requests
-- Consistent issue templates across the organisation
+# On This Page
 
-# Proposed Workflows
+This page is a quick reference on:
 
-Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)
+* How to use issue templates
+* How to use the DCC-EX Project Kanban
+* How our development processes work in GitHub
+
+# Workflows
+
+*Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)*
 
 Flowchart legend:
 
@@ -52,16 +52,16 @@ graph LR
   H -->|No| J
 ```
 
-# Kanban Views
+# DCC-EX Project Kanban Views
 
-* Project Overview
-* EX-CommandStation
-* EX-DCCInspector
-* EX-Installer
-* EX-RAIL
-* EX-Turntable
-* EX-WebThrottle
-* Documenters
-* My Items
-* Testers
-* Support
+* Project Overview - Overview of all isses across all project streams
+* EX-CommandStation - All items labelled `EX-CommandStation`
+* EX-DCCInspector - All items labelled `EX-DCCInspector`
+* EX-Installer - All items labelled `EX-Installer`
+* EX-RAIL - All items labelled `EX-RAIL`
+* EX-Turntable - All items labelled `EX-Turntable`
+* EX-WebThrottle - All items labelled `EX-WebThrottle`
+* Documenters - All items labelled `Documentation`, `Needs Documentation`, `Documented`
+* My Items - All items assigned to the user viewing the Kanban
+* Testers - All items labelled `Beta Testing`, `Needs Testing`, `Regression Tested`, `Unit Tested`
+* Support - All items labelled `Support Request`
