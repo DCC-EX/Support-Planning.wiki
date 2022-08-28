@@ -1,6 +1,6 @@
-* [[Introduction and Quick Reference | Home]]
+* [Introduction and Quick Reference](Home)
   * [DCC-EX Project Kanban Views](Home#dcc-ex-project-kanban-views)
-* [[1. Development Process | Development_Process]]
+* [1. Development Process](Development_Process)
 * [[2. Support Processes | Support_Process]]
 * [[3. Testing Process | Testing_Process]]
   * [[a. Build Test Workflow | Build_Test_Workflows]]
