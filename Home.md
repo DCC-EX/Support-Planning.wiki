@@ -10,13 +10,51 @@ Automation and integrations are the preferred options where possible, with human
 
 This page is a quick reference on:
 
-* How to use issue templates
-* How to use the DCC-EX Project Kanban
 * How our development processes work in GitHub
+* How to use issue templates
+* GitHub workflows
+* How to use the DCC-EX Project Kanban
 
-# Workflows
+Note: *The diagrams on this page are created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)*
 
-*Workflow diagrams created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)*
+# Development Processes
+
+We abide by Git best practises, meaning new features and bug fixes are worked on in branches rather than directly in the `master` (or `main`) branch, committing and publishing work regularly, and submitting pull requests to ensure other team members have the opportunity to review changes prior to merging them into `master` (or `main`). If you need further information on this, refer to GitHub's [Collaborating with pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) page.
+
+## Software Development Flowchart
+
+This is what it looks like for software development:
+
+```mermaid
+gitGraph
+  commit
+  commit id: "RELEASE v4.0.0" type: HIGHLIGHT tag: "v4.0.0"
+  branch next-release
+  commit
+  commit
+  commit
+  branch featureA
+  commit
+  commit
+  checkout next-release
+  branch featureB
+  commit
+  commit
+  checkout next-release
+  merge featureB
+  checkout featureA
+  commit
+  checkout next-release
+  merge featureA
+  commit
+  commit
+  commit
+  checkout main
+  merge next-release
+  commit id: "RELEASE v5.0.0" type: HIGHLIGHT tag: "v5.0.0"
+```
+
+# GitHub Workflows
 
 Flowchart legend:
 
@@ -24,7 +62,7 @@ Flowchart legend:
 graph TD
   A([Start/end])
   B[/User input/]
-  C[Task]
+  C[Manual task]
   D[[Automated process]]
   E{Decision}
   F[(Stored data)]
