@@ -1,4 +1,4 @@
-# Support-Planning Quick Reference
+# Support-Planning
 
 This repository is to capture all relevant documentation, processes, and workflows related to the DCC-EX project.
 
@@ -6,10 +6,11 @@ The goal of this repository is to enable consistent processes and workflows to t
 
 Automation and integrations are the preferred options where possible, with human interaction limited to adding/updating labels and information where required to allow the team to focus on creating value and "ooh shiny".
 
-# On This Page
+# On This Page - Quick Reference
 
 This page is a quick reference on:
 
+* [What are we asking the team to do?](#what-are-we-asking-the-team-to-do)
 * [How our development processes work](#development-processes)
 * [How to use issue templates](#github-issue-templates)
 * [How to use the DCC-EX Project Kanban](#using-the-dcc-ex-project-kanban-board)
@@ -30,6 +31,23 @@ graph TD
   E{Decision}
   F[(Stored data)]
 ```
+
+# What are we asking the team to do?
+
+In a nutshell, we are asking the entire DCC-EX team to:
+
+* Work in GitHub:
+  * Create issues for development and documentation being done
+  * You can brainstorm in Discord, Trello, where ever, but capture the output of what needs to be done in GitHub
+  * Create GitHub branches from the GitHub issues (or at least link them in comments)
+  * Label issues so others know what needs doing, in particular for documentation and testing
+* Use the DCC-EX Project Kanban board:
+  * Multiple views have been created depending on your contributions
+  * It's easy to see what activities are outstanding prior to a release
+  * It helps keep documentation at the same pace as development (just add the `Needs Documentation` label with supporting info)
+  * It helps ensure testing has been performed prior to release (just add the `Needs Testing` label)
+
+That's it! As much as possible has been automated via GitHub workflows, however some minor administrative overheads will be required such as creating issues from the provided templates and adding/updating labels.
 
 # Development Processes
 
@@ -125,7 +143,11 @@ When adding new pages to our website, we create a new branch `add-new-pages` as 
 
 Once the updates are completed and local reviews validate the content is correct (Refer to our [website contribution](https://dcc-ex.com/about/contributing/website/index.html) pages for more information), the `add-new-pages` branch is merged into `sphinx`, which triggers the automated website deployment workflow.
 
-# GitHub Issue Templates
+# GitHub issue templates
+
+GitHub issue templates are being deployed organisation wide to ensure sufficient information is captured when issues are raised, as well as apply appropriate GitHub labels to help draw the right team members' attention via the DCC-EX Kanban board and views. These will be deployed in the ".github" repository at the DCC-EX organisation level.
+
+There are five issue templates to be deployed (see [Issue Templates](Issue_Templates)):
 
 ```mermaid
 graph LR
@@ -136,9 +158,19 @@ graph LR
   N(["General task identified"]) --> O[/'To Do' issue template completed/] --> P[['To Do' label added]] --> D
 ```
 
-# Using the DCC-EX Project Kanban Board
+## Specific repository issue templates
 
-## Project Kanban Views
+If there is a need to have different issue templates for specific repositories, then these should be created in that repository only.
+
+# Using the DCC-EX project Kanban board
+
+A [DCC-EX Kanban project board](https://github.com/orgs/DCC-EX/projects/7/) has been created using a new GitHub Beta project for visibility of all activities across the project.
+
+There is built-in automation of the Kanban, meaning minimal user interaction is required, and most of the moving of issues from one status to the next should be automated (see [GitHub Project Workflows](GitHub_Project_Workflows)).
+
+The various different views are driven by [GitHub labels](GitHub_Labels), so simply adding, updating, or removing labels is all that's required to bring issues to the attention of the right team members.
+
+## Project Kanban views
 
 * Project Overview - Overview of all issues across all project streams
 * EX-CommandStation - All items labelled `EX-CommandStation`
@@ -154,7 +186,18 @@ graph LR
 
 # Automated GitHub Workflows
 
-## Issue or PR to Project Workflow
+Several automated GitHub workflows are in use to take away as much manual interaction as possible from managing the Kanban board, deploying the website, and performing automated build tests where possible.
+
+## Automated build tests
+
+Where possible, build tests run an automated workflow that performs PlatformIO builds of the software using GitHub Actions and workers.
+
+```mermaid
+graph LR
+
+```
+
+## Issue or PR to project workflow
 
 ```mermaid
 graph LR
@@ -165,7 +208,9 @@ graph LR
   I -->|No| H
 ```
 
-## Website Deployment Workflow
+## Website deployment workflow
+
+The website is deployed via two different GitHub actions: the first being the build of the website using sphinx, the second being the built-in GitHub Pages deployment.
 
 ```mermaid
 graph LR

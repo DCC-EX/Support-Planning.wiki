@@ -1,4 +1,5 @@
 * [Overview and Quick Reference](Home)
+  * [What are we asking the team to do?](./#what-are-we-asking-the-team-to-do)
   * [How our development processes work](./#development-processes)
   * [How to use issue templates](./#github-issue-templates)
   * [How to use the DCC-EX Project Kanban](./#using-the-dcc-ex-project-kanban-board)
