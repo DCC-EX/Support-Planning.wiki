@@ -10,10 +10,10 @@ Automation and integrations are the preferred options where possible, with human
 
 This page is a quick reference on:
 
-* How our development processes work in GitHub
-* How to use issue templates
-* GitHub workflows
-* How to use the DCC-EX Project Kanban
+* [How our development processes work](#development-processes)
+* [How to use issue templates](#github-issue-templates)
+* [How to use the DCC-EX Project Kanban](#using-the-dcc-ex-project-kanban-board)
+* [Automated GitHub workflows](#automated-github-workflows)
 
 Note: *The diagrams on this page are created using [Mermaid](https://mermaid-js.github.io/mermaid/#/)*
 
@@ -37,7 +37,9 @@ We abide by Git best practises, meaning new features and bug fixes are worked on
 
 ## Use GitHub Issues
 
-Ideally, each new feature or bug fix branch should be associated with a GitHub issue (see [#github-issue-templates]). These issues should be used to capture any related information that needs to be documented to ensure our documentation maintains pace with development.
+Ideally, each new feature or bug fix branch should be associated with a GitHub issue (see [GitHub Issue Templates](#github-issue-templates)). These issues should be used to capture any related information that needs to be documented to ensure our documentation maintains pace with development.
+
+For visibility, all GitHub issues will automatically be added to the DCC-EX Project Kanban board (see [Using the DCC-EX Project Kanban Board](#using-the-dcc-ex-project-kanban-board)).
 
 If a GitHub issue requires documentation updates (every new feature probably should, bug fixes possibly not), then attaching the `Needs Documentation` label will bring it to the immediate attention of the Documenters via the DCC-EX Kanban board.
 
@@ -134,7 +136,23 @@ graph LR
   N(["General task identified"]) --> O[/'To Do' issue template completed/] --> P[['To Do' label added]] --> D
 ```
 
-# GitHub Workflows
+# Using the DCC-EX Project Kanban Board
+
+## Project Kanban Views
+
+* Project Overview - Overview of all issues across all project streams
+* EX-CommandStation - All items labelled `EX-CommandStation`
+* EX-DCCInspector - All items labelled `EX-DCCInspector`
+* EX-Installer - All items labelled `EX-Installer`
+* EX-RAIL - All items labelled `EX-RAIL`
+* EX-Turntable - All items labelled `EX-Turntable`
+* EX-WebThrottle - All items labelled `EX-WebThrottle`
+* Documenters - All items labelled `Documentation`, `Needs Documentation`, `Documented`
+* My Items - All items assigned to the user viewing the Kanban
+* Testers - All items labelled `Beta Testing`, `Needs Testing`, `Regression Tested`, `Unit Tested`
+* Support - All items labelled `Support Request`
+
+# Automated GitHub Workflows
 
 ## Issue or PR to Project Workflow
 
@@ -147,16 +165,9 @@ graph LR
   I -->|No| H
 ```
 
-# DCC-EX Project Kanban Views
+## Website Deployment Workflow
 
-* Project Overview - Overview of all isses across all project streams
-* EX-CommandStation - All items labelled `EX-CommandStation`
-* EX-DCCInspector - All items labelled `EX-DCCInspector`
-* EX-Installer - All items labelled `EX-Installer`
-* EX-RAIL - All items labelled `EX-RAIL`
-* EX-Turntable - All items labelled `EX-Turntable`
-* EX-WebThrottle - All items labelled `EX-WebThrottle`
-* Documenters - All items labelled `Documentation`, `Needs Documentation`, `Documented`
-* My Items - All items assigned to the user viewing the Kanban
-* Testers - All items labelled `Beta Testing`, `Needs Testing`, `Regression Tested`, `Unit Tested`
-* Support - All items labelled `Support Request`
+```mermaid
+graph LR
+
+```

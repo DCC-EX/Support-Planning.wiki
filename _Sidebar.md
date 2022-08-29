@@ -1,5 +1,8 @@
 * [Overview and Quick Reference](Home)
-  * [DCC-EX Project Kanban Views](./#dcc-ex-project-kanban-views)
+  * [How our development processes work](/#development-processes)
+  * [How to use issue templates](/#github-issue-templates)
+  * [How to use the DCC-EX Project Kanban](/#using-the-dcc-ex-project-kanban-board)
+  * [Automated GitHub workflows](/#automated-github-workflows)
 * [1. Development Process](Development_Process)
 * [[2. Support Processes | Support_Process]]
 * [[3. Testing Process | Testing_Process]]
