@@ -35,6 +35,12 @@ graph TD
 
 We abide by Git best practises, meaning new features and bug fixes are worked on in branches rather than directly in the `master` (or `main`) branch, committing and publishing work regularly, and submitting pull requests to ensure other team members have the opportunity to review changes prior to merging them into `master` (or `main`). If you need further information on this, refer to GitHub's [Collaborating with pull requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests) page.
 
+## Use GitHub Issues
+
+Ideally, each new feature or bug fix branch should be associated with a GitHub issue (see [#github-issue-templates]). These issues should be used to capture any related information that needs to be documented to ensure our documentation maintains pace with development.
+
+If a GitHub issue requires documentation updates (every new feature probably should, bug fixes possibly not), then attaching the `Needs Documentation` label will bring it to the immediate attention of the Documenters via the DCC-EX Kanban board.
+
 ## Software Development Process
 
 As an example, preparing for the next major release might look like this:
@@ -56,11 +62,11 @@ gitGraph
   commit
   commit
   checkout next-release
-  merge featureB
+  merge featureB tag: "v5.0.0, Unit Tested"
   checkout featureA
   commit
   checkout next-release
-  merge featureA
+  merge featureA tag: "v5.0.0, Unit Tested"
   commit
   commit
   commit
@@ -68,9 +74,9 @@ gitGraph
   commit
   commit
   checkout next-release
-  merge bugfixA
+  merge bugfixA tag: "v5.0.0, Unit Tested"
   checkout master
-  merge next-release
+  merge next-release tag: "v5.0.0, Regression Tested"
   commit id: "RELEASE v5.0.0" type: HIGHLIGHT tag: "v5.0.0"
 ```
 
@@ -117,28 +123,28 @@ When adding new pages to our website, we create a new branch `add-new-pages` as 
 
 Once the updates are completed and local reviews validate the content is correct (Refer to our [website contribution](https://dcc-ex.com/about/contributing/website/index.html) pages for more information), the `add-new-pages` branch is merged into `sphinx`, which triggers the automated website deployment workflow.
 
-# GitHub Workflows
-
-## Creating GitHub Issues
+# GitHub Issue Templates
 
 ```mermaid
 graph LR
-  A(["Brainstorming (Trello, Discord)"]) --> B[/'Feature Request' issue template completed/] --> C[['Enhancement' label added]] --> D([Triggers issue to project workflow])
+  A(["Brainstorming (Trello, Discord)"]) --> B[/'Feature Request' issue template completed/] --> C[['Enhancement' label added]] --> D([New issue created])
   E(["Bug discovered"]) --> F[/'Bug Report' issue template completed/] --> G[['Bug' label added]] --> D
   H(["Documentation update required"]) --> I[/'Documentation Update' issue template completed/] --> JG[['Documentation' label added]] --> D
   K(["Help and support required"]) --> L[/'Support Request' issue template completed/] --> M[['Support Request' label added]] --> D
   N(["General task identified"]) --> O[/'To Do' issue template completed/] --> P[['To Do' label added]] --> D
 ```
 
+# GitHub Workflows
+
 ## Issue or PR to Project Workflow
 
 ```mermaid
 graph LR
-  A([Issue to project workflow triggered]) --> B[[Add repo label]] --> C[[Add issue/PR to project backlog]] --> D{Is it a bug report or support request?}
-  E[(REPO_LABEL repo secret)] --> B
-  D -->|Yes| F[[Move to 'To Do']] --> G([End])
-  D -->|No| H{Is it a PR or an issue needing review?} -->|Yes| I[[Move to 'Needs Review']] --> J([End])
-  H -->|No| J
+  A([New issue or PR created]) --> B[[GitHub workflow triggered]] --> C[[Add repo label]] --> D[[Add issue/PR to project backlog]] --> E{Is it a bug report or support request?}
+  F[(REPO_LABEL repo secret)] --> C
+  E -->|Yes| G[[Move to 'To Do']] --> H([End])
+  E -->|No| I{Is it a PR or an issue needing review?} -->|Yes| J[[Move to 'Needs Review']] --> H
+  I -->|No| H
 ```
 
 # DCC-EX Project Kanban Views
