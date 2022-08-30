@@ -41,6 +41,7 @@ In a nutshell, we are asking the entire DCC-EX team to:
   * You can brainstorm in Discord, Trello, where ever, but capture the output of what needs to be done in GitHub
   * Create GitHub branches from the GitHub issues (or at least link them in comments)
   * Label issues so others know what needs doing, in particular for documentation and testing
+  * Ensure testing information and pertinent information for documentation is captured in GitHub issues
 * Use the DCC-EX Project Kanban board:
   * Multiple views have been created depending on your contributions
   * It's easy to see what activities are outstanding prior to a release
@@ -60,6 +61,8 @@ Ideally, each new feature or bug fix branch should be associated with a GitHub i
 For visibility, all GitHub issues will automatically be added to the DCC-EX Project Kanban board (see [Using the DCC-EX Project Kanban Board](#using-the-dcc-ex-project-kanban-board)).
 
 If a GitHub issue requires documentation updates (every new feature probably should, bug fixes possibly not), then attaching the `Needs Documentation` label will bring it to the immediate attention of the Documenters via the DCC-EX Kanban board.
+
+If a GitHub issue requires testing (they all probably should), then attaching the `Needs Testing` label will make it visible on the Testers view of the DCC-EX Kanban board.
 
 ## Software Development Process
 
@@ -172,6 +175,8 @@ The various different views are driven by [GitHub labels](GitHub_Labels), so sim
 
 ## Project Kanban views
 
+The [DCC-EX Kanban project board](https://github.com/orgs/DCC-EX/projects/7/) has the below views available to help team members focus on what items they can contribute to, and what items are outstanding that need to be done.
+
 * Project Overview - Overview of all issues across all project streams
 * EX-CommandStation - All items labelled `EX-CommandStation`
 * EX-DCCInspector - All items labelled `EX-DCCInspector`
@@ -194,14 +199,17 @@ Where possible, build tests run an automated workflow that performs PlatformIO b
 
 ```mermaid
 graph LR
-
+  A([Code pushed to repository]) --> B[[Trigger GitHub workflow]] --> C[[Launch GiHub worker]] --> D[[Checkout `master` branch]] --> E[[Install Python components and PlatformIO]]
+  --> F[[Copy generic config]] --> G[[Run PlatformIO build]] --> H[[Notify success/failure via Discord webhook]] --> I([End])
 ```
 
 ## Issue or PR to project workflow
 
+When any issue or pull request is created in a repo with this workflow enabled, it is labelled according to what is defined in the repo secret `REPO_LABEL`, is added to the DCC-EX Project Kanban, and moved to "To Do" if it is a bug fix or support request, or to "Needs Review" if a review is flagged or it is a pull request.
+
 ```mermaid
 graph LR
-  A([New issue or PR created]) --> B[[GitHub workflow triggered]] --> C[[Add repo label]] --> D[[Add issue/PR to project backlog]] --> E{Is it a bug report or support request?}
+  A([New issue or PR created]) --> B[[Trigger GitHub workflow]] --> C[[Add repo label]] --> D[[Add issue/PR to project backlog]] --> E{Is it a bug report or support request?}
   F[(REPO_LABEL repo secret)] --> C
   E -->|Yes| G[[Move to 'To Do']] --> H([End])
   E -->|No| I{Is it a PR or an issue needing review?} -->|Yes| J[[Move to 'Needs Review']] --> H
@@ -212,7 +220,21 @@ graph LR
 
 The website is deployed via two different GitHub actions: the first being the build of the website using sphinx, the second being the built-in GitHub Pages deployment.
 
+### Website build workflow
+
+When code is pushed or a pull requested is created against the `sphinx` branch, the build workflow is triggered, which results in the new website contents being pushed into the `gh-pages` branch, which will trigger the GitHub provided GitHub Pages deployment workflow.
+
 ```mermaid
 graph LR
+  A([Code pushed or pull request created on `sphinx` branch]) --> B[[Trigger GitHub workflow]] --> C[[Launch GitHub worker]] --> D[[Install Python packages]] --> E[[Checkout `sphinx` branch]]
+  --> F[[Build GitHub docs]] --> G[[Push built docs to `gh-pages` branch]] --> H([End])
+```
 
+### GitHub Pages deployment workflow
+
+When enabling GitHub Pages on a repository, this workflow is enabled automatically by GitHub, and will trigger when code is pushed to the `gh-pages` branch, and therefore this workflow cannot be modified by the team.
+
+```mermaid
+graph LR
+  A([Code pushed to `gh-pages` branch]) --> B[[Trigger Pages workflow]] --> C[[Build pages]] --> D[[Deploy pages]] --> E([End])
 ```
