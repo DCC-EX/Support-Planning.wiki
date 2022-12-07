@@ -36,6 +36,7 @@ Enhancement | Lt Blue | #C5DEF5 | New feature or request
 EX-CommandStation | Dk Blue | #0052CC | Item relates to the core EX-CommandStation code
 EX-DCCInspector | Purple | #A239E4 | Item relates to EX-DCCInspector
 EX-Installer | Green/Blue | #006B75 | Item relates to EX-Installer
+EX-IOExpander | Green/Blue | #006B75 | Item relates to EX-IOExpander
 EX-RAIL | Green/Blue | #006B75 | Item relates to EX-RAIL automation
 EX-Turntable | Green/Blue | #006B75 | Item relates to EX-Turntable specifically
 EX-WebThrottle | Green/Blue | #006B75 | Item relates to EX-WebThrottle specifically
